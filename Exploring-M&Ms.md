@@ -6,7 +6,7 @@ Hereafter, we show a representative command to run M&Ms:
     
     path/2/makemocks.py  -o S1000_H5_AquaFresh -m mock1 -N 1 -nASVs 1000 -H 5 -env Aquatic.Freshwaters -r 100000 --cpus 18
 
-where:
+where:    
     -o is the name of the project    
     -m is the name of the mock community    
     -N is the number of samples    
