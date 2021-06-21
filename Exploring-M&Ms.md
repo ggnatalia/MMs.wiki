@@ -23,6 +23,11 @@ Note that the name of the mock is different from the name of the project. First,
 Once the first stage has ended, the user could visualize selected taxa:    
 ![](https://github.com/ggnatalia/MMs/blob/images/taxonomy.png)
 
+In addition, the distance matrix of all the sequences is:
+![](https://github.com/ggnatalia/MMs/blob/images/distances.png)
+
+Note that these graphs are in fact interactive (html format) so with the mouse is possible to click to see the axis and values of each point as well as to make zoom. Here a png image is shown.
+
 
 Will continue...
 
