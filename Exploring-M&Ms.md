@@ -28,17 +28,16 @@ In addition, the distance matrix of all the sequences is:
 
 Note that these graphs are in fact interactive (html format) so with the mouse is possible to click to see the axis and values of each point as well as to make zoom. Here a png image is shown.
 
-Once that taxa selection has been made and microdiversity has been generated until complete the number of ASVs asked by the user, M&Ms undertakes ASVs abundance distribution. In order to do that, using The Shannon Index provided by the user, the number of ASVs and the number of reads, it designs a lognormal curve to determine the abundance of each ASV in the mock community 
+Once that taxa selection has been made and microdiversity has been generated until complete the number of ASVs asked by the user, M&Ms undertakes the ASVs abundance distribution. M&Ms designs a lognormal curve to determine the abundance of each ASV in the mock community based on the Shannon Diversity Index provided by the user, the number of ASVs and the number of reads.
 
-The structure of the output is the directory folder: *<project>*, in which the user can find the <project>.align, fasta and taxonomy files if they have been created from scratch. In the project fodler, there are as many <mock> directories as the user wants, all of them build from the project.align file. These mocks folders contains two directories: samples and checkDB folders. In the samples directory, the user will find the fastq file with the reads per sample of the mock community. In the previous example, the file is: T_Aquatic.mock1.allsamples.100000-perfect-150r-200i.fastq
+The structure of the output is the directory folder: *<project>*, in which the user can find the <project>.align, fasta and taxonomy files if they have been created from scratch. In the project folder, there are as many <mock> directories as the user wants, all of them build from the project.align file. These mock folders contains two directories: samples and checkDB. In the samples directory, you will find the fastq file with the reads per sample of the mock community. In the previous example, the file is: T_Aquatic.mock1.allsamples.100000-perfect-150r-200i.fastq
 
 Finally, it provides tha real Shannon Index of the community:
 ![](https://github.com/ggnatalia/MMs/blob/images/T_Aquatic.mock1.shannonIndex.rank.png)
 
-If the user wants to use the same sequences but creating more samples, he/she just must use the *--inputfile* flag:
+If you want to use the same sequences but more samples, you just must use the *--inputfile* flag with the align file created the first time you ran the project:
 
     makemocks.py  -o T_Aquatic -m mock2 -N 10 -nASVs 2000 -H 4.5 -r 100000 --cpus 6 --inputfile T_Aquatic.align
-
 
 # Example 2
 
@@ -46,7 +45,21 @@ In this case, we have chosen other environment and more samples:
 
     makemocks.py  -o T_Thermal -m mock1 -N 5 -nASVs 2500 -H 5.8 -env Thermal.Hydrothermal -r 100000 --cpus 6
 
+![](https://github.com/ggnatalia/MMs/blob/images/T_Thermal.mock1.shannonIndex.rank.png)
 
-
-
+But imagine, that you want to repeat this mock, with other values of InSilicoSeqs (for instance, read length 200 and insert size 200). You should use the flag *--repeat_InSilicoSeqs_autocomplete* and M&Ms handles it! 
  
+    makemocks.py  -o T_Thermal -m mock1 -N 5 -nASVs 2500 -H 5.8 -env Thermal.Hydrothermal -r 100000 --cpus 6 --repeat_InSilicoSeqs_autocomplete --InSilicoparams 200 200
+
+
+# Example 3
+
+If you just decide not to select a environment or provide a list of sequences, M&Ms offers the option of building microbial mock communities randomly. Select the number of ASVs, reads and Shannon Index:
+
+    makemocks.py -o T_Random -m mock1 -N 1 -nASVs 500 -H 3 -r 100000 --cpus 6
+
+
+# Note:
+Use this plot to select values of ASVs (number of Species), reads and Shannon and obtain the more accurate result according to your values:
+
+![](https://github.com/ggnatalia/MMs/blob/images/READS_cutoff0.05.png)
