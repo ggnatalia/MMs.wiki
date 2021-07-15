@@ -4,7 +4,7 @@ M&Ms is a software thought to be user-friendly. Its aim is to generate microbial
 
 Hereafter, we show a representative command to run M&Ms:
     
-    path/2/makemocks.py  -o S1000_H5_AquaFresh -m mock1 -N 1 -nASVs 1000 -H 5 -env Aquatic.Freshwaters -r 100000 --cpus 18
+    path/2/makemocks.py  -o T_Aquatic -m mock1 -N 1 -nASVs 2000 -H 4.5 -env Aquatic.Freshwaters -r 100000 --cpus 6
 
 where:    
     -o is the name of the project    
@@ -21,15 +21,30 @@ Note that the name of the mock is different from the name of the project. First,
 
 
 Once the first stage has ended, the user could visualize selected taxa:    
-![](https://github.com/ggnatalia/MMs/blob/images/taxonomy.png)
+![](https://github.com/ggnatalia/MMs/blob/images/Tax.png)
 
 In addition, the distance matrix of all the sequences is:
 ![](https://github.com/ggnatalia/MMs/blob/images/distances.png)
 
 Note that these graphs are in fact interactive (html format) so with the mouse is possible to click to see the axis and values of each point as well as to make zoom. Here a png image is shown.
 
+Once that taxa selection has been made and microdiversity has been generated until complete the number of ASVs asked by the user, M&Ms undertakes ASVs abundance distribution. In order to do that, using The Shannon Index provided by the user, the number of ASVs and the number of reads, it designs a lognormal curve to determine the abundance of each ASV in the mock community 
 
-Will continue...
+The structure of the output is the directory folder: *<project>*, in which the user can find the <project>.align, fasta and taxonomy files if they have been created from scratch. In the project fodler, there are as many <mock> directories as the user wants, all of them build from the project.align file. These mocks folders contains two directories: samples and checkDB folders. In the samples directory, the user will find the fastq file with the reads per sample of the mock community. In the previous example, the file is: T_Aquatic.mock1.allsamples.100000-perfect-150r-200i.fastq
+
+Finally, it provides tha real Shannon Index of the community:
+![](https://github.com/ggnatalia/MMs/blob/images/T_Aquatic.mock1.shannonIndex.rank.png)
+
+If the user wants to use the same sequences but creating more samples, he/she just must use the *--inputfile* flag:
+
+    makemocks.py  -o T_Aquatic -m mock2 -N 10 -nASVs 2000 -H 4.5 -r 100000 --cpus 6 --inputfile T_Aquatic.align
+
+
+# Example 2
+
+In this case, we have chosen other environment and more samples: 
+
+    makemocks.py  -o T_Thermal -m mock1 -N 5 -nASVs 2500 -H 5.8 -env Thermal.Hydrothermal -r 100000 --cpus 6
 
 
 
