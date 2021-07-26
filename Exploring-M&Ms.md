@@ -62,7 +62,7 @@ If you just decide not to select a environment or provide a list of sequences, M
 
 We have included the option of run NanoSim (Yang *et al*., 2017, https://github.com/bcgsc/NanoSim) to generate long reads from nanopore technology:
 
-    makemocks.py -o S1000_H5_AquaFresh2 -m mock2 -N 1 -nASVs 1000 -H 5 -env Aquatic.Freshwaters -r 100000 --cpus 18 --Sim NanoSim --inputfile T_Random.align
+    makemocks.py -o T_Random.align -m mock2 -N 1 -nASVs 500 -H 3 -r 100000 --cpus 6 --Sim NanoSim --inputfile T_Random.align
 
 
 # Note:
