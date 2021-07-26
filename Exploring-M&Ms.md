@@ -64,6 +64,13 @@ We have included the option of run NanoSim (Yang *et al*., 2017, https://github.
 
     makemocks.py -o T_Random.align -m mock2 -N 1 -nASVs 500 -H 3 -r 100000 --cpus 6 --Sim NanoSim --inputfile T_Random.align
 
+# Example 5
+
+We offer the user the possibility of running different simulators for the same microbial mock. For instance, we run the example3 but this time using NanoSim instead InSilicoSeqs with the flag --repeat_previous_mock:
+
+    python3 makemocks.py -o T_Random -m mock1 -N 1 -nASVs 500 -H 3 -r 100000 --cpus 20 --Sim NanoSim --inputfile T_Random.fasta --repeat_previous_mock
+
+Note that this option is different from example 4. In example 4 we are generating anothe mock community directly with NanoSim and in example 5 we are running a previous community but choosing NanoSim as the sequencing simulator
 
 # Note:
 Use this plot to select values of ASVs (number of Species), reads and Shannon and obtain the more accurate result according to your values:
