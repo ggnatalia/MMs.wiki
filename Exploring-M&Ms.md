@@ -58,6 +58,12 @@ If you just decide not to select a environment or provide a list of sequences, M
 
     makemocks.py -o T_Random -m mock1 -N 1 -nASVs 500 -H 3 -r 100000 --cpus 6
 
+# Example 4
+
+We have included the option of run NanoSim (Yang *et al*., 2017, https://github.com/bcgsc/NanoSim) to generate long reads from nanopore technology:
+
+    makemocks.py -o S1000_H5_AquaFresh2 -m mock2 -N 1 -nASVs 1000 -H 5 -env Aquatic.Freshwaters -r 100000 --cpus 18 --Sim NanoSim --inputfile T_Random.align
+
 
 # Note:
 Use this plot to select values of ASVs (number of Species), reads and Shannon and obtain the more accurate result according to your values:
