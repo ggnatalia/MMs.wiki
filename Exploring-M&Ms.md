@@ -78,6 +78,11 @@ Although we simulate mutations in any position of the 16S rDNA sequence, we prov
 
     python3 makemocks.py -o T_Random2 -m mock1 -N 2 -nASVs 500 -H 3 -r 100000 --cpus 20 --by_region DB/variableRegions_Ecoli_Brosius1978.tsv  --just_taxa_selection
 
+In this case, mutations will be in your defined regions.
+
+If you want to have point mutations in any position of the sequence, but you want to give a higher probability to some regions, provide an analogous file with the mutation rate of those regions. Probabilities will be distribute according to it, and then, the difference until complete 1, will be distribute among the other positions:
+
+    python3 makemocks.py -o T_Random3 -m mock1 -N 1 -nASVs 500 -H 3 -r 100000 --cpus 20 --by_region variableRegions.tsv --just_taxa_selection
 
 # Note:
 Use this plot to select values of ASVs (number of Species), reads and Shannon and obtain the more accurate result according to your values:
