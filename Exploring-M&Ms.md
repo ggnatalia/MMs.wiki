@@ -39,7 +39,7 @@ If you want to use the same sequences but more samples, you just must use the *-
 
     makemocks.py  -o T_Aquatic -m mock2 -N 10 -nASVs 2000 -H 4.5 -r 100000 --cpus 6 --inputfile T_Aquatic.align
 
-# Example 2
+# Example 2: Choosing a different environment. Increasing the number of samples.
 
 In this case, we have chosen other environment and more samples: 
 
@@ -52,27 +52,27 @@ But imagine, that you want to repeat this mock, with other values of InSilicoSeq
     makemocks.py  -o T_Thermal -m mock1 -N 5 -nASVs 2500 -H 5.8 -env Thermal.Hydrothermal -r 100000 --cpus 6 --repeat_InSilicoSeqs_autocomplete --InSilicoparams 200 200
 
 
-# Example 3
+# Example 3: Random microbial communities (without taxa selection)
 
 If you just decide not to select a environment or provide a list of sequences, M&Ms offers the option of building microbial mock communities randomly. Select the number of ASVs, reads and Shannon Index:
 
     makemocks.py -o T_Random -m mock1 -N 1 -nASVs 500 -H 3 -r 100000 --cpus 6
 
-# Example 4
+# Example 4: Generating long reads from nanopore technology
 
 We have included the option of run NanoSim (Yang *et al*., 2017, https://github.com/bcgsc/NanoSim) to generate long reads from nanopore technology:
 
     makemocks.py -o T_Random.align -m mock2 -N 1 -nASVs 500 -H 3 -r 100000 --cpus 6 --Sim NanoSim --inputfile T_Random.align
 
-# Example 5
+# Example 5: Running a microbial mock community and generating both Illumina and Nanopore reads
 
-We offer the user the possibility of running different simulators for the same microbial mock. For instance, we run the example3 but this time using NanoSim instead InSilicoSeqs with the flag --repeat_previous_mock:
+We offer the user the possibility of running different simulators for the same microbial mock. For instance, we run the example 3 but this time using NanoSim instead InSilicoSeqs with the flag --repeat_previous_mock:
 
     python3 makemocks.py -o T_Random -m mock1 -N 1 -nASVs 500 -H 3 -r 100000 --cpus 20 --Sim NanoSim --inputfile T_Random.fasta --repeat_previous_mock
 
 Note that this option is different from example 4. In example 4 we are generating anothe mock community directly with NanoSim and in example 5 we are running a previous community but choosing NanoSim as the sequencing simulator
 
-# Example 6
+# Example 6: Specifying which regions must be mutated
 
 Although we simulate mutations in any position of the 16S rDNA sequence, we provide the user the option of select which regions have a higher mutation rate by supplying a file with defined regions based on the sequence without gaps and each corresponding mutation rate:
 
