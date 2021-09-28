@@ -84,6 +84,12 @@ If you want to have point mutations in any position of the sequence, but you wan
 
     python3 makemocks.py -o T_Random3 -m mock1 -N 1 -nASVs 500 -H 3 -r 100000 --cpus 20 --by_region variableRegions.tsv --just_taxa_selection
 
+# Example 7: Using just part of the 16S rRNA gen
+This option is perfect if you do not want to work with the whole 16S rRNA sequence and just part of it. In this case, we have chosen V3 region through fixing the start/end positions based on the SILVA alignment (see for more info: https://github.com/ggnatalia/MMs/issues/2)
+
+    python3 makemocks.py  -o R_V3V4 -m mock1 -N 1 -nASVs 1000 -H 4 -r 10000 --cpus 20 --start 6388 --end 25319
+
+
 # Note:
 Use this plot to select values of ASVs (number of Species), reads and Shannon and obtain the more accurate result according to your values:
 
