@@ -1,4 +1,4 @@
-# Using M&Ms
+# Exploring M&Ms
 
 M&Ms is a software thought to be user-friendly. Its aim is to generate microbial artificial communitities based on pragmatic ecological parameters such as richness, evenness, microdiversity, and source environment.
 
