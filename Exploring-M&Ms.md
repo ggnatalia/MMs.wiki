@@ -89,6 +89,14 @@ This option is perfect if you do not want to work with the whole 16S rRNA sequen
 
     python3 makemocks.py  -o R_V3V4 -m mock1 -N 1 -nASVs 1000 -H 4 -r 10000 --cpus 20 --start 6388 --end 25319
 
+# Example 8: Pick which positions should be mutated:
+First determine most variable positions (higher than the cutoff) in your taxa for a particular rank level:
+
+    python3 utils/entropy_positions.py -o entropy_taxa --rank genus -tx Salmonella --cutoff 0.2 --cpus 6
+
+Then run M&Ms using the output of the previous command to make the mock microbial communitiy:
+
+    python3 makemocks.py -o Salmonella -m mock1 -N 1 -nASVs 100 -H 3 -r 1000 --cpus 6 --force-overwrite --just_taxa_selection --rank genus -tx Salmonella --by_position entropy_taxa.txt
 
 # Note:
 Use this plot to select values of ASVs (number of Species), reads and Shannon and obtain the more accurate result according to your values:
