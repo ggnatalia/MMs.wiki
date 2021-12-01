@@ -72,9 +72,9 @@ We offer the user the possibility of running different simulators for the same m
 
 Note that this option is different from example 4. In example 4 we are generating anothe mock community directly with NanoSim and in example 5 we are running a previous community but choosing NanoSim as the sequencing simulator
 
-# Example 6: Specifying which regions must be mutated
+# Example 6: Specifying which regions should be mutated
 
-Although we simulate mutations in any position of the 16S rDNA sequence, we provide the user the option of select which regions have a higher mutation rate by supplying a file with defined regions based on the sequence without gaps and each corresponding mutation rate:
+Although we simulate mutations in any position of the 16S rDNA sequence, we provide the user the option of select which regions have a higher mutation rate by supplying a file with defined regions (or providing a list with the regions: V1-V9) based on the sequence without gaps and each corresponding mutation rate:
 
     python3 makemocks.py -o T_Random2 -m mock1 -N 2 -nASVs 500 -H 3 -r 100000 --cpus 20 --by_region DB/variableRegions_Ecoli_Brosius1978.tsv  --just_taxa_selection
 
